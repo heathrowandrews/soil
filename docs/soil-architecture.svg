@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="soilArchTitle soilArchDesc">
+  <title id="soilArchTitle">How Soil MCP Works</title>
+  <desc id="soilArchDesc">Five-stage pipeline showing AI agents, loopback transport, security gatekeepers, SQLite WAL storage with BM25 weights, and the read-only local web inspector.</desc>
+  <defs>
+    <marker id="soilArrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="soilArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <pattern id="soilGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182235" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="460" rx="16" fill="#070a10"/>
+  <rect width="1200" height="460" rx="16" fill="url(#soilGrid)" opacity="0.6"/>
+  <rect x="1" y="1" width="1198" height="458" rx="15" fill="none" stroke="#324360" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="44" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">SOIL MCP · LOCAL-FIRST MEMORY PIPELINE</text>
+  <text x="44" y="74" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="700">How Soil MCP works</text>
+  <text x="1156" y="70" text-anchor="end" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Memory is evidence, never permission</text>
+
+  <!-- Stage connectors -->
+  <line x1="226" y1="252" x2="256" y2="252" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#soilArrC)"/>
+  <line x1="452" y1="252" x2="482" y2="252" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#soilArrC)"/>
+  <line x1="712" y1="252" x2="742" y2="252" stroke="#34d399" stroke-width="2.5" marker-end="url(#soilArrG)"/>
+  <line x1="964" y1="252" x2="994" y2="252" stroke="#34d399" stroke-width="2.5" marker-end="url(#soilArrG)"/>
+
+  <!-- 1: AI Agents -->
+  <g transform="translate(36, 112)">
+    <rect width="190" height="284" rx="12" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="16" y="28" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">01 · SEATS</text>
+    <text x="16" y="52" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">AI Agents</text>
+
+    <rect x="14" y="76" width="162" height="84" rx="8" fill="#0e1a29" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="26" y="102" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Collaborator</text>
+    <text x="26" y="124" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Read + save_memory</text>
+    <text x="26" y="144" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">200 saves / UTC day</text>
+
+    <rect x="14" y="176" width="162" height="84" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.5"/>
+    <text x="26" y="202" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Reader</text>
+    <text x="26" y="224" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Search &amp; read only</text>
+    <text x="26" y="244" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">save_memory hidden</text>
+  </g>
+
+  <!-- 2: Loopback Transport -->
+  <g transform="translate(262, 112)">
+    <rect width="190" height="284" rx="12" fill="#0e141f" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="16" y="28" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">02 · TRANSPORT</text>
+    <text x="16" y="52" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Loopback only</text>
+
+    <rect x="14" y="76" width="162" height="62" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="26" y="102" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">127.0.0.1 / ::1</text>
+    <text x="26" y="122" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Streamable HTTP</text>
+
+    <rect x="14" y="152" width="162" height="58" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="26" y="178" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">stdio MCP</text>
+    <text x="26" y="196" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Local subprocess</text>
+
+    <rect x="14" y="224" width="162" height="36" rx="8" fill="#101c22" stroke="#34d399" stroke-width="1.2"/>
+    <text x="95" y="246" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">5 MCP tools</text>
+  </g>
+
+  <!-- 3: Gatekeepers -->
+  <g transform="translate(488, 112)">
+    <rect width="224" height="284" rx="12" fill="#171019" stroke="#f472b6" stroke-width="1.8"/>
+    <text x="16" y="28" fill="#f472b6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">03 · GATEKEEPERS</text>
+    <text x="16" y="52" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Safety checks</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+      <rect x="14" y="74" width="196" height="40" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="26" y="99" fill="#eef4fc">SHA-256 token hashes</text>
+
+      <rect x="14" y="122" width="196" height="40" rx="7" fill="#221319" stroke="#f87171" stroke-width="1"/>
+      <text x="26" y="147" fill="#f87171">Secret pattern guard</text>
+
+      <rect x="14" y="170" width="196" height="40" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="26" y="195" fill="#eef4fc">200 saves / day cap</text>
+
+      <rect x="14" y="218" width="196" height="44" rx="7" fill="#231424" stroke="#f472b6" stroke-width="1"/>
+      <text x="26" y="238" fill="#eef4fc">expected_revision</text>
+      <text x="26" y="254" fill="#9bb0ca">409 conflict guard</text>
+    </g>
+  </g>
+
+  <!-- 4: SQLite WAL Store -->
+  <g transform="translate(748, 112)">
+    <rect width="216" height="284" rx="12" fill="#0e141f" stroke="#34d399" stroke-width="1.5"/>
+    <text x="16" y="28" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">04 · STORAGE</text>
+    <text x="16" y="52" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">SQLite WAL + BM25</text>
+
+    <text x="16" y="84" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">BM25 search weights</text>
+
+    <text x="16" y="110" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">memory_key · 3.0x</text>
+    <rect x="16" y="118" width="184" height="14" rx="4" fill="#141c2c"/>
+    <rect x="16" y="118" width="184" height="14" rx="4" fill="#34d399"/>
+
+    <text x="16" y="156" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">text · 1.5x</text>
+    <rect x="16" y="164" width="184" height="14" rx="4" fill="#141c2c"/>
+    <rect x="16" y="164" width="92" height="14" rx="4" fill="#38bdf8"/>
+
+    <text x="16" y="202" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">source_quote · 0.8x</text>
+    <rect x="16" y="210" width="184" height="14" rx="4" fill="#141c2c"/>
+    <rect x="16" y="210" width="49" height="14" rx="4" fill="#9bb0ca"/>
+
+    <text x="16" y="254" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">said &gt; result &gt; guess</text>
+  </g>
+
+  <!-- 5: Local Web Inspector -->
+  <g transform="translate(1000, 112)">
+    <rect width="164" height="284" rx="12" fill="#0e141f" stroke="#324360" stroke-width="1.5"/>
+    <text x="16" y="28" fill="#9bb0ca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">05 · INSPECT</text>
+    <text x="16" y="52" fill="#eef4fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Web UI</text>
+
+    <rect x="14" y="78" width="136" height="44" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="82" y="104" text-anchor="middle" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Read-only</text>
+
+    <rect x="14" y="134" width="136" height="44" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="82" y="160" text-anchor="middle" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Browse keys</text>
+
+    <rect x="14" y="190" width="136" height="44" rx="8" fill="#141c2c" stroke="#324360" stroke-width="1.2"/>
+    <text x="82" y="216" text-anchor="middle" fill="#eef4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Audit trail</text>
+
+    <text x="82" y="264" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Zero pip pkgs</text>
+  </g>
+</svg>

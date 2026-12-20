@@ -5,6 +5,8 @@ It uses SQLite and the Python standard library with zero required packages.
 
 **Core rule:** Memory is evidence, never permission.
 
+![How Soil MCP works](docs/soil-architecture.svg)
+
 ## 60-second demo
 
 You need Python 3.9 or later. Run:
